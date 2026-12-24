@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Component Extension Guide</title>
+    <style>
+      :root {
+        --bg: #fafaf8;
+        --surface: #ffffff;
+        --border: #e2e0dc;
+        --border-light: #f0eeea;
+        --text-primary: #1a1917;
+        --text-secondary: #6b6860;
+        --text-tertiary: #9c9889;
+        --accent: #2d5a27;
+        --accent-light: #e8f0e6;
+        --accent-mid: #4a8a42;
+        --tag-bg: #f4f2ee;
+        --tag-border: #e2e0dc;
+        --rule-green: #3b7a33;
+        --rule-green-bg: #f0f7ef;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+        --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.06);
+        --radius: 10px;
+        --font-display: 'Georgia', 'Times New Roman', serif;
+        --font-body:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--bg);
+        color: var(--text-primary);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 48px 32px 80px;
+      }
+
+      header {
+        margin-bottom: 48px;
+      }
+
+      header h1 {
+        font-family: var(--font-display);
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: var(--text-primary);
+        margin-bottom: 8px;
+      }
+
+      header p {
+        font-size: 15px;
+        color: var(--text-secondary);
+        max-width: 680px;
+        line-height: 1.65;
+      }
+
+      .rules-section {
+        margin-bottom: 48px;
+      }
+
+      .section-label {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: var(--rule-green);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .section-label::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: var(--rule-green);
+        border-radius: 50%;
+      }
+
+      .rules-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 12px;
+      }
+
+      .rule-card {
+        background: var(--rule-green-bg);
+        border: 1px solid #d4e5d1;
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .rule-card .rule-icon {
+        flex-shrink: 0;
+        width: 22px;
+        height: 22px;
+        background: var(--rule-green);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+      }
+
+      .rule-card .rule-icon svg {
+        width: 13px;
+        height: 13px;
+        fill: white;
+      }
+
+      .rule-card .rule-text strong {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 3px;
+        line-height: 1.4;
+      }
+
+      .rule-card .rule-text span {
+        font-size: 12.5px;
+        color: var(--text-secondary);
+        line-height: 1.5;
+      }
+
+      .inventory-section {
+        margin-bottom: 48px;
+      }
+
+      .inventory-label {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: var(--accent);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .inventory-label::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+
+      .component-table {
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .component-table thead {
+        background: var(--tag-bg);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .component-table th {
+        text-align: left;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--text-tertiary);
+        padding: 12px 20px;
+      }
+
+      .component-table th:first-child {
+        width: 140px;
+        min-width: 120px;
+      }
+
+      .component-table th:nth-child(2) {
+        width: 50%;
+      }
+
+      .component-table th:nth-child(3) {
+        width: 50%;
+      }
+
+      .component-table tbody tr {
+        border-bottom: 1px solid var(--border-light);
+        transition: background 0.15s ease;
+      }
+
+      .component-table tbody tr:last-child {
+        border-bottom: none;
+      }
+
+      .component-table tbody tr:hover {
+        background: #fdfcfa;
+      }
+
+      .component-table td {
+        padding: 16px 20px;
+        font-size: 13.5px;
+        color: var(--text-secondary);
+        line-height: 1.6;
+        vertical-align: top;
+      }
+
+      .component-name {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--accent-light);
+        padding: 3px 8px;
+        border-radius: 5px;
+        border: 1px solid #c8dcc5;
+        display: inline-block;
+        white-space: nowrap;
+      }
+
+      .component-table td code {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        background: var(--tag-bg);
+        border: 1px solid var(--tag-border);
+        padding: 1px 5px;
+        border-radius: 4px;
+        color: var(--text-primary);
+        white-space: nowrap;
+      }
+
+      .checklist-section {
+        margin-bottom: 48px;
+      }
+
+      .checklist-label {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: var(--text-tertiary);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .checklist-label::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: var(--text-tertiary);
+        border-radius: 50%;
+        border: 2px solid var(--text-tertiary);
+        box-sizing: border-box;
+      }
+
+      .checklist {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .checklist-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--border-light);
+        font-size: 13.5px;
+        color: var(--text-secondary);
+        line-height: 1.55;
+      }
+
+      .checklist-item:last-child {
+        border-bottom: none;
+      }
+
+      .checklist-num {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        background: var(--tag-bg);
+        border: 1px solid var(--tag-border);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-tertiary);
+        margin-top: 1px;
+      }
+
+      .checklist-item code {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        background: var(--tag-bg);
+        border: 1px solid var(--tag-border);
+        padding: 1px 5px;
+        border-radius: 4px;
+        color: var(--text-primary);
+      }
+
+      @media (max-width: 768px) {
+        .page {
+          padding: 32px 16px 80px;
+        }
+        header h1 {
+          font-size: 24px;
+        }
+        .rules-grid {
+          grid-template-columns: 1fr;
+        }
+        .component-table {
+          display: block;
+          overflow-x: auto;
+        }
+        .component-table th:first-child,
+        .component-table td:first-child {
+          min-width: 110px;
+        }
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+        .page {
+          padding: 24px 16px;
+          max-width: 100%;
+        }
+        .component-table tbody tr:hover {
+          background: transparent;
+        }
+        .rule-card {
+          break-inside: avoid;
+        }
+        .checklist-item {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>Component Extension Guide</h1>
+        <p>
+          Current component surface from
+          <code
+            style="
+              font-family: var(--font-mono);
+              font-size: 13px;
+              background: var(--tag-bg);
+              border: 1px solid var(--tag-border);
+              padding: 1px 5px;
+              border-radius: 4px;
+            "
+            >AlertBanner</code
+          >
+          through
+          <code
+            style="
+              font-family: var(--font-mono);
+              font-size: 13px;
+              background: var(--tag-bg);
+              border: 1px solid var(--tag-border);
+              padding: 1px 5px;
+              border-radius: 4px;
+            "
+            >EmptyState</code
+          >
+          — how each component can grow without breaking existing consumers.
+        </p>
+      </header>
+
+      <section class="rules-section">
+        <div class="section-label">Backwards Compatibility Rules</div>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <div class="rule-icon">
+              <svg viewBox="0 0 16 16">
+                <path d="M6.5 12.5l-4-4 1.4-1.4L6.5 9.7l6.1-6.1 1.4 1.4z" />
+              </svg>
+            </div>
+            <div class="rule-text">
+              <strong
+                >Keep existing prop names, defaults, and accepted values
+                working</strong
+              >
+              <span
+                >Consumers may rely on current behavior even when props are
+                omitted.</span
+              >
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-icon">
+              <svg viewBox="0 0 16 16">
+                <path d="M6.5 12.5l-4-4 1.4-1.4L6.5 9.7l6.1-6.1 1.4 1.4z" />
+              </svg>
+            </div>
+            <div class="rule-text">
+              <strong>Prefer optional props for new behavior</strong>
+              <span
+                >Existing usage should compile and render the same way after
+                upgrades.</span
+              >
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-icon">
+              <svg viewBox="0 0 16 16">
+                <path d="M6.5 12.5l-4-4 1.4-1.4L6.5 9.7l6.1-6.1 1.4 1.4z" />
+              </svg>
+            </div>
+            <div class="rule-text">
+              <strong>Extend theme, colors, classes, and types together</strong>
+              <span
+                >Variant strings are typed and backed by CSS variables.</span
+              >
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-icon">
+              <svg viewBox="0 0 16 16">
+                <path d="M6.5 12.5l-4-4 1.4-1.4L6.5 9.7l6.1-6.1 1.4 1.4z" />
+              </svg>
+            </div>
+            <div class="rule-text">
+              <strong
+                >Keep
+                <code style="font-family: var(--font-mono); font-size: 11px"
+                  >className</code
+                >
+                props as escape hatches</strong
+              >
+              <span
+                >Several components already use class overrides for layout and
+                styling.</span
+              >
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-icon">
+              <svg viewBox="0 0 16 16">
+                <path d="M6.5 12.5l-4-4 1.4-1.4L6.5 9.7l6.1-6.1 1.4 1.4z" />
+              </svg>
+            </div>
+            <div class="rule-text">
+              <strong
+                >Preserve loading behavior where
+                <code style="font-family: var(--font-mono); font-size: 11px"
+                  >isLoading</code
+                >
+                exists</strong
+              >
+              <span
+                >Skeleton states are now part of the public API surface.</span
+              >
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-icon">
+              <svg viewBox="0 0 16 16">
+                <path d="M6.5 12.5l-4-4 1.4-1.4L6.5 9.7l6.1-6.1 1.4 1.4z" />
+              </svg>
+            </div>
+            <div class="rule-text">
+              <strong>Avoid changing default markup semantics</strong>
+              <span
+                >Buttons, labels, portals, and interactive cards already have
+                expected behavior.</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="inventory-section">
+        <div class="inventory-label">Component Inventory — 16 Components</div>
+        <table class="component-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Current API &amp; Behavior</th>
+              <th>Extension Path</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="component-name">AlertBanner</span></td>
+              <td>
+                Full-width warning banner with <code>message</code>, optional
+                inline action via <code>actionText</code> and
+                <code>onActionClick</code>, loading skeleton, and class
+                overrides through <code>containerClassName</code> and
+                <code>className</code>. Current variant: <code>warning</code>.
+              </td>
+              <td>
+                Add <code>info</code>, <code>success</code>,
+                <code>error</code> variants by extending
+                <code>AlertBannerTheme</code>, <code>colors.ts</code>, and
+                generated token classes. Add optional <code>icon</code>,
+                <code>children</code>, <code>dismissible</code>,
+                <code>onDismiss</code>, or <code>actionComponent</code> props
+                while keeping <code>message</code> rendering unchanged.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="component-name">Avatar</span></td>
+              <td>
+                Renders image from <code>uri</code> or generated initials from
+                required <code>name</code>. Sizes <code>xs</code> to
+                <code>xl</code>, <code>alt</code>, <code>className</code>, and
+                <code>isLoading</code>. Failed image loads fall back to
+                initials.
+              </td>
+              <td>
+                Add optional <code>shape</code>, <code>status</code>,
+                <code>fallbackIcon</code>, <code>onImageError</code>, or
+                <code>style</code> props. Keep <code>name</code> required and
+                preserve the existing initials fallback. Append new size keys
+                without changing current dimensions.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="component-name">AvatarName</span></td>
+              <td>
+                Combines <code>Avatar</code> with visible name text. Inherits
+                most <code>AvatarProps</code>, adds
+                <code>avatarClassName</code>, outer <code>className</code>,
+                <code>gap</code>, <code>style</code>, and
+                <code>isLoading</code>.
+              </td>
+              <td>
+                Add optional <code>subtitle</code>, <code>nameClassName</code>,
+                <code>subtitleClassName</code>, <code>orientation</code>, or
+                <code>renderName</code> props. Keep the default inline
+                horizontal layout and <code>gap = 8</code> behavior.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="component-name">Badge</span></td>
+              <td>
+                Compact status badge with <code>children</code>, optional
+                <code>variant</code>, sizes
+                <code>sm</code>/<code>md</code>/<code>lg</code>, weight
+                <code>heavy</code>/<code>light</code>, optional leading
+                <code>icon</code>, custom <code>height</code>, and
+                <code>isLoading</code>. String children auto-mapped to status
+                variants when <code>variant</code> is omitted.
+              </td>
+              <td>
+                Add new keyword mappings or variants non-breakingly. Add
+                optional <code>pill</code>, <code>uppercase</code>,
+                <code>iconPosition</code>, <code>title</code>, or
+                <code>ariaLabel</code>. Keep auto-detection as fallback only
+                when <code>variant</code> is omitted.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="component-name">Breadcrumb</span></td>
+              <td>
+                Parent/back button, separator icon, current label, optional
+                <code>suffix</code>, and loading skeleton. Theme-aware inline
+                colors, accepts <code>className</code>.
+              </td>
+              <td>
+                Add optional <code>items</code> for multi-level breadcrumbs
+                while preserving existing <code>backLabel</code>,
+                <code>onBack</code>, <code>currentLabel</code> path. Add
+                <code>currentAs</code>, <code>backHref</code>, or
+                <code>separatorClassName</code>.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="component-name">Button</span></td>
+              <td>
+                Variants <code>primary</code>, <code>secondary</code>,
+                <code>ghost</code>; sizes <code>sm</code> to <code>xl</code>;
+                <code>leftIcon</code>, <code>rightIcon</code>, loading spinner,
+                disabled state, <code>type</code>, <code>className</code>, and
+                icon-only mode via <code>iconButton</code> + <code>icon</code>.
+              </td>
+              <td>
+                Add variants by extending <code>ButtonTheme</code>, colors, and
+                classes. Add optional <code>fullWidth</code>,
+                <code>ariaLabel</code>, <code>asChild</code>,
+                <code>loadingLabel</code>, or <code>iconPosition</code>. Keep
+                <code>children</code> required.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="component-name">Card</span></td>
+              <td>
+                Themed container with optional <code>width</code>, numeric
+                <code>padding</code>, <code>className</code>,
+                <code>onClick</code>, <code>disabled</code>, and
+                <code>isLoading</code>. Keyboard-accessible when clickable.
+              </td>
+              <td>
+                Add optional <code>variant</code>, <code>radius</code>,
+                <code>shadow</code>, <code>as</code>, <code>header</code>,
+                <code>footer</code>, or <code>style</code>. Keep default padding
+                at <code>16</code> and current interactive behavior.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="component-name">Chart</span></td>
+              <td>
+                Recharts wrapper: <code>line</code>, <code>bar</code>,
+                <code>area</code>, <code>pie</code>, <code>scatter</code>,
+                <code>radar</code>, <code>composed</code>. Title, description,
+                axes, grid, tooltip, legend, colors, margins, multi-series for
+                line/bar/area, Y-axis width/formatter, loading skeleton.
+              </td>
+              <td>
+                Add optional Recharts passthroughs: <code>tooltipProps</code>,
+                <code>legendProps</code>, <code>xAxisProps</code>,
+                <code>yAxisProps</code>, <code>responsiveContainerProps</code>.
+                Add multi-series to pie/scatter/radar/composed. Keep
+                <code>type</code>, <code>data</code>, <code>xAxisKey</code>,
+                <code>yAxisKey</code> stable.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="component-name">Checkbox</span></td>
+              <td>
+                Variants <code>normal</code>, <code>error</code>,
+                <code>success</code>; sizes
+                <code>sm</code>/<code>md</code>/<code>lg</code>; optional
+                <code>label</code>, <code>hint</code>, <code>hintIcon</code>,
+                controlled/uncontrolled checked, <code>indeterminate</code>,
+                native form props, class overrides, disabled, loading skeleton.
+              </td>
+              <td>
+                Add optional <code>labelPosition</code>,
+                <code>description</code>, <code>errorMessage</code>,
+                <code>requiredIndicator</code>, or <code>inputClassName</code>.
+                Keep native input and current <code>checked</code>/<code
+                  >defaultChecked</code
+                >
+                behavior. Update checkbox, label, and hint tokens together.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="component-name">CollapsibleSection</span></td>
+              <td>
+                Controlled accordion with <code>isExpanded</code>,
+                <code>onToggle</code>, <code>trigger</code>,
+                <code>children</code>, class overrides, ARIA wiring, animated
+                grid rows, loading skeleton.
+              </td>
+              <td>
+                Add optional <code>disabled</code>,
+                <code>defaultExpanded</code> wrapper, <code>icon</code>,
+                <code>iconPosition</code>, <code>unmountOnExit</code>, or
+                <code>animationDuration</code>. Keep controlled
+                <code>isExpanded</code> API as primary path.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="component-name">Container</span></td>
+              <td>
+                Layout wrapper with sizes <code>sm</code>–<code>2xl</code>,
+                <code>full</code>; polymorphic <code>as</code>,
+                padding/centering toggles, click handling, disabled, loading
+                skeleton, <code>className</code>.
+              </td>
+              <td>
+                Add optional <code>fluid</code>, <code>gutter</code>,
+                <code>style</code>, or custom breakpoints. Keep defaults:
+                <code>size = "xl"</code>, <code>padding = true</code>,
+                <code>centered = true</code>. Preserve <code>as</code> behavior.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="component-name">ContentPanel</span></td>
+              <td>
+                Structured panel with optional <code>title</code>,
+                <code>actions</code>, <code>search</code>, <code>footer</code>,
+                <code>children</code>, loading rows, class overrides per region,
+                configurable <code>minHeight</code>/<code>maxHeight</code>. Uses
+                <code>ThemeContext</code> tokens directly.
+              </td>
+              <td>
+                Add optional <code>emptyState</code>, <code>errorState</code>,
+                <code>stickyHeader</code>, <code>stickyFooter</code>,
+                <code>bodyRef</code>, or <code>headerActionsClassName</code>.
+                Keep region props as <code>ReactNode</code> for free
+                composition.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="component-name">Divider</span></td>
+              <td>
+                Theme-aware horizontal/vertical separator with
+                <code>orientation</code>, <code>className</code>,
+                <code>isLoading</code>, <code>role="separator"</code>,
+                <code>aria-orientation</code>.
+              </td>
+              <td>
+                Add optional <code>variant</code>, <code>thickness</code>,
+                <code>spacing</code>, <code>decorative</code>, or
+                <code>color</code>. Preserve <code>horizontal</code> default and
+                ARIA attributes unless explicitly decorative.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="component-name">Drawer</span></td>
+              <td>
+                Portal-rendered animated drawer with <code>isOpen</code>,
+                <code>onClose</code>, <code>children</code>, optional
+                <code>title</code>, <code>position</code>, <code>size</code>,
+                close controls, overlay/backdrop click, escape close,
+                <code>footer</code>, padding, class overrides, body scroll lock,
+                loading skeleton.
+              </td>
+              <td>
+                Add optional <code>header</code>, <code>closeIcon</code>,
+                <code>initialFocusRef</code>, <code>restoreFocus</code>,
+                <code>lockScroll</code>, <code>zIndex</code>,
+                <code>motionProps</code>, or responsive sizes. Keep
+                <code>closeOnBackdropClick</code> alias and portal behavior.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="component-name">EmptyState</span></td>
+              <td>
+                Centered empty-state layout with optional <code>icon</code>,
+                <code>title</code>, <code>description</code>, primary action via
+                <code>actionLabel</code> and <code>onAction</code>, class
+                overrides, default variant, loading skeleton.
+              </td>
+              <td>
+                Add optional <code>actions</code>, <code>secondaryAction</code>,
+                <code>alignment</code>, <code>size</code>,
+                <code>illustration</code>, or <code>children</code>. Keep
+                existing <code>actionLabel</code> + <code>onAction</code> path
+                rendering the primary <code>Button</code>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="checklist-section">
+        <div class="checklist-label">Extension Checklist</div>
+        <div class="checklist">
+          <div class="checklist-item">
+            <span class="checklist-num">1</span>
+            <span
+              >Update the component prop type and keep new props optional.</span
+            >
+          </div>
+          <div class="checklist-item">
+            <span class="checklist-num">2</span>
+            <span
+              >Preserve current defaults in the component implementation.</span
+            >
+          </div>
+          <div class="checklist-item">
+            <span class="checklist-num">3</span>
+            <span>Add or update Storybook stories for the new behavior.</span>
+          </div>
+          <div class="checklist-item">
+            <span class="checklist-num">4</span>
+            <span
+              >If the change touches variants or tokens, update
+              <code>types.ts</code>, <code>colors.ts</code>, theme registration,
+              and generated component classes together.</span
+            >
+          </div>
+          <div class="checklist-item">
+            <span class="checklist-num">5</span>
+            <span
+              >Export any new public types from
+              <code>packages/ui/src/index.ts</code> when they are intended for
+              consumers.</span
+            >
+          </div>
+          <div class="checklist-item">
+            <span class="checklist-num">6</span>
+            <span
+              >Build the package and check at least one existing story for
+              visual regressions.</span
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

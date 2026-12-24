@@ -14,23 +14,45 @@ For numbers =[666, 17, 66, 5,, 6, 23], the output should be solution (numbers)= 
 Explanation:
 Elements on even postions are numbers[0], numbers[2] and numbers [4], i.e, 666, 66, and 6. Since 666 >66 > 6, the answer is "decreasing" */
 
-function solution(arr) {
-  let isIncreasing = true;
-  let isDecreasing = true;
+// function solution(arr) {
+//   let isIncreasing = true;
+//   let isDecreasing = true;
 
-  for (let i = 2; i < arr.length; i += 2) {
-    if (arr[i] <= arr[i - 2]) {
-      isIncreasing = false;
-    }
+//   for (let i = 2; i < arr.length; i += 2) {
+//     if (arr[i] <= arr[i - 2]) {
+//       isIncreasing = false;
+//     }
 
-    if (arr[i] >= arr[i - 2]) {
-      isDecreasing = false;
+//     if (arr[i] >= arr[i - 2]) {
+//       isDecreasing = false;
+//     }
+//   }
+
+//   if (isIncreasing) return 'increasing';
+//   if (isDecreasing) return 'decreasing';
+//   return 'none';
+// }
+
+// console.log(solution([666, 17, 66, 5, 6, 23]));
+
+/**
+ * @param {number[]} nums
+ * @param {number} target
+ * @return {number[]}
+ */
+var twoSum = function (nums, target) {
+  let i = 0;
+  let j = i + 1;
+
+  while (i < j) {
+    if (nums[i] + nums[j] === target) return [i, j];
+    else if (j === nums.length - 1) {
+      i++;
+      j = i + 1;
+    } else if (j < nums.length - 1) {
+      j++;
     }
   }
+};
 
-  if (isIncreasing) return 'increasing';
-  if (isDecreasing) return 'decreasing';
-  return 'none';
-}
-
-console.log(solution([666, 17, 66, 5, 6, 23]));
+console.log(twoSum([3, 2, 4], 6));

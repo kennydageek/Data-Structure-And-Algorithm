@@ -39,7 +39,6 @@ function binarySearch(arr, val) {
     }
 
     if (arr[middlePoint] > val) {
-      arr.slice(min, middlePoint);
       max = middlePoint - 1;
     }
   }

@@ -12,7 +12,7 @@ function findDuplicates(arr) {
 
   for (let char of arr) {
     lookup[char] = (lookup[char] || 0) + 1;
-    if (lookup[char] === 2) {
+    if (lookup[char] > 1) {
       result.push(char);
     }
   }

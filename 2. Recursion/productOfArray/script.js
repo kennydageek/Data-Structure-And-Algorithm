@@ -6,7 +6,7 @@ Write a function called productOfArray which takes in an array of numbers and re
 // productOfArray([1,2,3,10]) // 60
 */
 
-function productOfArray(arr) {
+/*function productOfArray(arr) {
   let result = 1;
   function helper(input) {
     if (input.length === 0) return;
@@ -17,4 +17,15 @@ function productOfArray(arr) {
   return result;
 }
 
-console.log(productOfArray([1, 2, 3]));
+console.log(productOfArray([1, 2, 3]));*/
+
+function firstUniqueChar(s) {
+  let lookup = {};
+
+  for (const char of s) {
+    lookup[char] = (lookup[char] || 0) + 1;
+  }
+  console.log(lookup);
+}
+
+console.log(firstUniqueChar('leetcode'));
